@@ -273,6 +273,24 @@ export default function HomePage() {
         isStaleData={isStaleData}
       />
       <SidebarInset className="min-w-0 overflow-x-hidden">
+        {/* Top Attribution Watermark */}
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-1 text-[11px] text-muted-foreground">
+          <span>
+            Developed by{" "}
+            <strong className="font-semibold text-foreground">
+              Team Zulfikar
+            </strong>
+          </span>
+          <a
+            href="https://www.facebook.com/profile.php?id=61596799916776"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-sky-600 hover:underline dark:text-sky-400"
+          >
+            Facebook Page →
+          </a>
+        </div>
+
         {/* Live Ticker Bar with Sidebar Toggle */}
         <div className="no-print flex items-center border-b border-sky-500/20 bg-sky-500/10 text-xs text-sky-900 dark:bg-sky-950/40 dark:text-sky-200">
           <div className="flex shrink-0 items-center border-r border-sky-500/20 px-2 py-1">
