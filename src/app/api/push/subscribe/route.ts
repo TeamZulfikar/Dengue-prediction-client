@@ -3,18 +3,6 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export async function GET() {
-  const publicKey =
-    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || process.env.VAPID_PUBLIC_KEY;
-  if (!publicKey) {
-    return NextResponse.json(
-      { error: "VAPID public key is not configured" },
-      { status: 500 }
-    );
-  }
-  return NextResponse.json({ publicKey });
-}
-
 export async function POST(req: Request) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) {

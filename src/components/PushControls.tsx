@@ -121,14 +121,7 @@ export default function PushControls({
         return;
       }
 
-      let vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-      if (!vapidKey) {
-        const keyRes = await fetch("/api/push/subscribe");
-        if (keyRes.ok) {
-          const data = (await keyRes.json()) as { publicKey?: string };
-          vapidKey = data.publicKey;
-        }
-      }
+      const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
       if (!vapidKey) {
         setStatusMsg("Missing VAPID key");
         return;
@@ -166,9 +159,17 @@ export default function PushControls({
     setStatusMsg(null);
     try {
       const res = await fetch("/api/push/notify", { method: "POST" });
-      if (res.ok) {
+      const data = (await res.json().catch(() => ({}))) as {
+        sent?: number;
+        error?: string;
+      };
+      if (res.ok && (data.sent ?? 0) > 0) {
         setStatusMsg(lang === "bn" ? "টেস্ট পাঠানো হয়েছে" : "Test sent");
+      } else {
+        setStatusMsg(data.error || "Test failed");
       }
+    } catch {
+      setStatusMsg("Network error");
     } finally {
       setBusy(false);
     }
