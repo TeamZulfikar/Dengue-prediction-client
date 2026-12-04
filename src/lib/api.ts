@@ -22,7 +22,7 @@ async function getSnapshot(): Promise<OfflineSnapshot> {
   return cachedSnapshot;
 }
 
-async function fetchWithTimeout<T>(url: string, timeoutMs = 2500): Promise<T> {
+async function fetchWithTimeout<T>(url: string, timeoutMs = 8000): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
