@@ -18,6 +18,11 @@ export const metadata: Metadata = {
   title: "ডেঙ্গু পূর্বাভাস — ৬৪ জেলা | Dengue Outbreak Forecasting",
   description:
     "বাংলাদেশের ৬৪ জেলায় আগামী ১ সপ্তাহের ডেঙ্গু পূর্বাভাস ড্যাশবোর্ড (0.5 * GBM-log(+transfer) + 0.5 * persistence)",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Dengue Forecast",
+  },
 };
 
 const themeInitScript = `
@@ -50,6 +55,8 @@ export default function RootLayout({
       <head>
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

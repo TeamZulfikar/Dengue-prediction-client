@@ -10,6 +10,7 @@ import {
   Map as MapIcon,
   Table2,
 } from "lucide-react";
+import PushControls from "@/components/PushControls";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -165,6 +166,12 @@ export default function AppSidebar({
       </SidebarContent>
 
       <SidebarFooter className="space-y-2 border-t border-sidebar-border">
+        <PushControls
+          lang={lang}
+          isSignedIn={Boolean(session?.user)}
+          userDistrict={session?.user?.district}
+        />
+
         {session?.user ? (
           <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
             <div className="min-w-0 group-data-[collapsible=icon]:hidden">
