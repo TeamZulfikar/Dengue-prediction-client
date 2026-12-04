@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import {
   Activity,
   Award,
   Languages,
+  LogIn,
+  LogOut,
   Map as MapIcon,
   Table2,
 } from "lucide-react";
@@ -24,6 +27,7 @@ import {
   SidebarRail,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
+import { authClient } from "@/lib/auth-client";
 
 export type ActiveTab = "map" | "explorer" | "model";
 
@@ -50,6 +54,7 @@ export default function AppSidebar({
   dataAgeDays,
   isStaleData,
 }: AppSidebarProps) {
+  const { data: session } = authClient.useSession();
   const navItems: {
     id: ActiveTab;
     label: string;
@@ -159,7 +164,44 @@ export default function AppSidebar({
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border">
+      <SidebarFooter className="space-y-2 border-t border-sidebar-border">
+        {session?.user ? (
+          <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
+            <div className="min-w-0 group-data-[collapsible=icon]:hidden">
+              <p className="truncate text-xs font-medium text-sidebar-foreground">
+                {session.user.name}
+              </p>
+              <p className="truncate text-[10px] text-muted-foreground">
+                {session.user.district
+                  ? `${session.user.district} • ${session.user.email}`
+                  : session.user.email}
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => authClient.signOut()}
+              title={lang === "bn" ? "সাইন আউট" : "Sign out"}
+              aria-label={lang === "bn" ? "সাইন আউট" : "Sign out"}
+            >
+              <LogOut className="size-3.5" aria-hidden="true" />
+            </Button>
+          </div>
+        ) : (
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full justify-center gap-1.5 group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:px-0"
+            render={<Link href="/login" />}
+          >
+            <LogIn className="size-3.5" aria-hidden="true" />
+            <span className="group-data-[collapsible=icon]:hidden">
+              {lang === "bn" ? "সাইন ইন" : "Sign In"}
+            </span>
+          </Button>
+        )}
+
         <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:flex-col">
           <Button
             type="button"

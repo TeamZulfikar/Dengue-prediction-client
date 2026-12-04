@@ -66,6 +66,7 @@ export default function BangladeshMap({
 
   useEffect(() => {
     let cancelled = false;
+    let resizeObserver: ResizeObserver | null = null;
 
     async function initMap() {
       if (!containerRef.current || mapRef.current) return;
@@ -82,6 +83,13 @@ export default function BangladeshMap({
       });
 
       mapRef.current = map;
+
+      if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+        resizeObserver = new ResizeObserver(() => {
+          map.invalidateSize();
+        });
+        resizeObserver.observe(containerRef.current);
+      }
 
       const tile = leaflet
         .tileLayer(
@@ -200,6 +208,7 @@ export default function BangladeshMap({
 
     return () => {
       cancelled = true;
+      resizeObserver?.disconnect();
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -342,71 +351,72 @@ export default function BangladeshMap({
   }
 
   return (
-    <Card className="relative w-full gap-0 overflow-hidden py-0">
-      {/* Floating Map Controls */}
-      <div className="pointer-events-none absolute right-2.5 top-2.5 z-[400] flex flex-wrap items-center justify-end gap-1.5">
-        <div className="pointer-events-auto flex items-center border border-border bg-background/90 p-0.5 text-[11px] backdrop-blur">
-          <button
+    <Card className="w-full min-w-0 max-w-full gap-0 overflow-hidden py-0">
+      {/* Responsive Map Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-3.5 py-2.5">
+        <div className="inline-flex items-center border border-border bg-muted/40 p-0.5 text-[11px]">
+          <Button
             type="button"
+            variant={metric === "pred" ? "default" : "ghost"}
+            size="xs"
             onClick={() => setMetric("pred")}
-            className={`px-2 py-1 font-medium transition ${
-              metric === "pred"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
           >
             পূর্বাভাস
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant={metric === "actual" ? "default" : "ghost"}
+            size="xs"
             onClick={() => setMetric("actual")}
-            className={`px-2 py-1 font-medium transition ${
-              metric === "actual"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
           >
             আসল কেস
-          </button>
+          </Button>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="xs"
-          onClick={() =>
-            setBaseStyle((s) =>
-              s === "dark" ? "satellite" : s === "satellite" ? "minimal" : "dark"
-            )
-          }
-          className="pointer-events-auto bg-background/90 backdrop-blur"
-          title="বেস ম্যাপ পরিবর্তন করুন"
-        >
-          <Layers className="size-3.5 text-sky-600 dark:text-sky-400" />
-          <span>
-            {baseStyle === "dark"
-              ? "ডার্ক"
-              : baseStyle === "satellite"
-                ? "স্যাটেলাইট"
-                : "মিনিমাল"}
-          </span>
-        </Button>
-
-        {(selectedDivision || selectedDistrict) && (
+        <div className="flex flex-wrap items-center gap-1.5">
           <Button
             type="button"
             variant="outline"
             size="xs"
-            onClick={handleReset}
-            className="pointer-events-auto bg-background/90 text-sky-600 backdrop-blur dark:text-sky-300"
+            onClick={() =>
+              setBaseStyle((s) =>
+                s === "dark" ? "satellite" : s === "satellite" ? "minimal" : "dark"
+              )
+            }
+            title="বেস ম্যাপ পরিবর্তন করুন"
           >
-            <RotateCcw className="size-3" />
-            <span>রিসেট</span>
+            <Layers className="size-3.5 text-sky-600 dark:text-sky-400" />
+            <span>
+              {baseStyle === "dark"
+                ? "ডার্ক"
+                : baseStyle === "satellite"
+                  ? "স্যাটেলাইট"
+                  : "মিনিমাল"}
+            </span>
           </Button>
-        )}
+
+          {(selectedDivision || selectedDistrict) && (
+            <Button
+              type="button"
+              variant="outline"
+              size="xs"
+              onClick={handleReset}
+              className="text-sky-600 dark:text-sky-300"
+            >
+              <RotateCcw className="size-3" />
+              <span>রিসেট</span>
+            </Button>
+          )}
+        </div>
       </div>
 
-      <div ref={containerRef} className="h-[420px] w-full sm:h-[490px]" />
+      {/* Isolate Leaflet internal z-index stack so it never bleeds over sidebar/dropdowns */}
+      <div className="relative isolate w-full max-w-full overflow-hidden">
+        <div
+          ref={containerRef}
+          className="h-[320px] w-full max-w-full sm:h-[400px] lg:h-[480px]"
+        />
+      </div>
 
       {/* Gradient Legend */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-card px-3.5 py-2.5 text-[11px] text-muted-foreground">

@@ -272,7 +272,7 @@ export default function HomePage() {
         dataAgeDays={dataAgeDays}
         isStaleData={isStaleData}
       />
-      <SidebarInset className="min-w-0">
+      <SidebarInset className="min-w-0 overflow-x-hidden">
         {/* Live Ticker Bar with Sidebar Toggle */}
         <div className="no-print flex items-center border-b border-sky-500/20 bg-sky-500/10 text-xs text-sky-900 dark:bg-sky-950/40 dark:text-sky-200">
           <div className="flex shrink-0 items-center border-r border-sky-500/20 px-2 py-1">
@@ -454,7 +454,7 @@ export default function HomePage() {
 
             {/* Map + Drill-down Panel */}
             <section className="grid gap-6 lg:grid-cols-12">
-              <div className="no-print space-y-4 lg:col-span-6">
+              <div className="no-print min-w-0 space-y-4 lg:col-span-6">
                 <BangladeshMap
                   districts={districts}
                   selectedDivision={selectedDivision}
@@ -537,7 +537,7 @@ export default function HomePage() {
                 </Card>
               </div>
 
-              <div className="space-y-4 lg:col-span-6">
+              <div className="min-w-0 space-y-4 lg:col-span-6">
                 {districtPred ? (
                   <div className="space-y-4">
                     <Card className="print-card">
