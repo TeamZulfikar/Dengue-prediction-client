@@ -121,7 +121,14 @@ export default function PushControls({
         return;
       }
 
-      const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+      let vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+      if (!vapidKey) {
+        const keyRes = await fetch("/api/push/subscribe");
+        if (keyRes.ok) {
+          const data = (await keyRes.json()) as { publicKey?: string };
+          vapidKey = data.publicKey;
+        }
+      }
       if (!vapidKey) {
         setStatusMsg("Missing VAPID key");
         return;
