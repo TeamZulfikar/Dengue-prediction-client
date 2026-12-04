@@ -1,9 +1,12 @@
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
-import webpush from "web-push";
+import * as webpushMod from "web-push";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import type { DistrictSummary } from "@/types/dengue";
+
+const webpush =
+  (webpushMod as unknown as { default?: typeof webpushMod }).default ?? webpushMod;
 
 function initWebPush() {
   const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
