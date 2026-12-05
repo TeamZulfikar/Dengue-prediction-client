@@ -199,6 +199,7 @@ export default function AppSidebar({
           <Button
             variant="outline"
             size="sm"
+            nativeButton={false}
             className="w-full justify-center gap-1.5 group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:px-0"
             render={<Link href="/login" />}
           >
